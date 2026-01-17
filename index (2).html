@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMB-Team</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background-attachment: fixed;
+        min-height: 100vh;
+        color: white;
+        margin: 0;
+        padding: 0;
+    }
+
+    .page {
+        display: none;
+        min-height: 100vh;
+        padding: 20px;
+        background: transparent;
+    }
+
+    .page.active {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .welcome-container {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 60px 40px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .welcome-container h1 {
+        font-size: 4em;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .welcome-container p {
+        font-size: 1.3em;
+        margin-bottom: 40px;
+        opacity: 0.9;
+    }
+
+    .start-btn {
+        background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        border: none;
+        padding: 20px 60px;
+        font-size: 1.5em;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .start-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .menu-container {
+        width: 100%;
+        max-width: 1200px;
+    }
+
+    .menu-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .menu-header h2 {
+        font-size: 3em;
+        margin-bottom: 10px;
+    }
+
+    .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        padding: 20px;
+    }
+
+    .menu-card {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 40px;
+        border-radius: 15px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        backdrop-filter: blur(10px);
+    }
+
+    .menu-card:hover {
+        transform: translateY(-10px);
+        background: rgba(255, 255, 255, 0.25);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .menu-card h3 {
+        font-size: 2em;
+        margin-bottom: 15px;
+    }
+
+    .menu-card p {
+        opacity: 0.8;
+    }
+
+    .back-btn {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background: rgba(0, 0, 0, 0.5);
+        border: 2px solid white;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1.1em;
+        font-weight: bold;
+        transition: all 0.3s;
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .back-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.05);
+    }
+
+    .games-container {
+        width: 100%;
+        max-width: 1000px;
+        padding-top: 60px;
+    }
+
+    .games-container h2 {
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .games-menu {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .game-card {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .game-card:hover {
+        transform: scale(1.05);
+        background: rgba(255, 255, 255, 0.25);
+    }
+
+    .rps-game {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .rps-choices {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin: 30px 0;
+    }
+
+    .rps-choice {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+        padding: 20px 30px;
+        border-radius: 15px;
+        cursor: pointer;
+        font-size: 2em;
+        transition: all 0.3s;
+    }
+
+    .rps-choice:hover {
+        transform: scale(1.1);
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    .rps-result {
+        margin-top: 30px;
+        font-size: 1.5em;
+        min-height: 60px;
+    }
+
+    .memory-game {
+        max-width: 600px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .memory-board {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin: 30px 0;
+    }
+
+    .memory-card {
+        aspect-ratio: 1;
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 3em;
+        transition: all 0.3s;
+        color: white;
+    }
+
+    .memory-card:hover {
+        transform: scale(1.05);
+    }
+
+    .memory-card.flipped {
+        background: rgba(255, 255, 255, 0.4);
+    }
+
+    .memory-stats {
+        display: flex;
+        justify-content: space-around;
+        margin: 20px 0;
+        font-size: 1.2em;
+    }
+
+    .dino-game {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    #dinoCanvas {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        display: block;
+        margin: 20px auto;
+    }
+
+    .dino-score {
+        text-align: center;
+        font-size: 1.5em;
+        margin: 20px 0;
+    }
+
+    .form-container {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 40px;
+        border-radius: 20px;
+        max-width: 700px;
+        margin: 0 auto;
+        backdrop-filter: blur(10px);
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 1.1em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        font-size: 1em;
+        font-family: inherit;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    .form-group textarea {
+        min-height: 200px;
+        resize: vertical;
+    }
+
+    .form-group select {
+        cursor: pointer;
+    }
+
+    .form-group select option {
+        background: #764ba2;
+        color: white;
+    }
+
+    .submit-btn {
+        background: linear-gradient(45deg, #4CAF50, #45a049);
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        font-size: 1.2em;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s;
+        width: 100%;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .submit-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .staff-login {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .staff-panel {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .logs-container {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        max-height: 500px;
+        overflow-y: auto;
+    }
+
+    .log-entry {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+
+    .log-entry strong {
+        font-size: 1.1em;
+    }
+
+    .log-entry details {
+        margin-top: 10px;
+    }
+
+    .log-entry summary {
+        cursor: pointer;
+        padding: 5px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 5px;
+        margin-top: 10px;
+    }
+
+    .log-entry summary:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .staff-chat {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 15px;
+    }
+
+    .chat-messages {
+        background: rgba(0, 0, 0, 0.2);
+        padding: 20px;
+        border-radius: 10px;
+        height: 300px;
+        overflow-y: auto;
+        margin-bottom: 20px;
+    }
+
+    .chat-input-group {
+        display: flex;
+        gap: 10px;
+    }
+
+    .chat-input-group input {
+        flex: 1;
+    }
+
+    .recruitment-menu {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    .info-container {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 40px;
+        border-radius: 20px;
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .required::after {
+        content: " *";
+        color: #ff6b6b;
+    }
+
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.5);
+    }
+</style>
+```
+
+</head>
+<body>
+    <div id="home" class="page active">
+        <div class="welcome-container">
+            <h1>🎮 SMB-Team 🎮</h1>
+            <p>Bienvenue sur le serveur Discord officiel</p>
+            <button class="start-btn" onclick="showPage('menu')">Commencer</button>
+        </div>
+    </div>
+
+```
+<div id="menu" class="page">
+    <button class="back-btn" onclick="showPage('home')">← Retour</button>
+    <div class="menu-container">
+        <div class="menu-header">
+            <h2>SMB-Team</h2>
+            <p>Choisissez une catégorie</p>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-card" onclick="showPage('games')">
+                <h3>🎮</h3>
+                <h3>Jeux</h3>
+                <p>Jouez à des mini-jeux</p>
+            </div>
+            <div class="menu-card" onclick="showPage('recruitment')">
+                <h3>📝</h3>
+                <h3>Recrutement</h3>
+                <p>Rejoignez notre équipe</p>
+            </div>
+            <div class="menu-card" onclick="showPage('info')">
+                <h3>ℹ️</h3>
+                <h3>Infos</h3>
+                <p>Informations du serveur</p>
+            </div>
+            <div class="menu-card" onclick="showPage('staff-login')">
+                <h3>👑</h3>
+                <h3>Staff</h3>
+                <p>Zone réservée au staff</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="games" class="page">
+    <button class="back-btn" onclick="showPage('menu')">← Retour</button>
+    <div class="games-container">
+        <h2 style="text-align: center; margin-bottom: 20px;">Choisissez un jeu</h2>
+        <div class="games-menu">
+            <div class="game-card" onclick="showGame('rps')">
+                <h3>✊✋✌️</h3>
+                <p>Pierre Feuille Ciseaux</p>
+            </div>
+            <div class="game-card" onclick="showGame('memory')">
+                <h3>🧠</h3>
+                <p>Mémo Forme</p>
+            </div>
+            <div class="game-card" onclick="showGame('dino')">
+                <h3>🦖</h3>
+                <p>Dino Run</p>
+            </div>
+        </div>
+        <div id="game-area" style="margin-top: 30px;"></div>
+    </div>
+</div>
+
+<div id="recruitment" class="page">
+    <button class="back-btn" onclick="showPage('menu')">← Retour</button>
+    <div class="menu-container">
+        <div class="menu-header">
+            <h2>Recrutement</h2>
+            <p>Rejoignez la SMB-Team</p>
+        </div>
+        <div class="recruitment-menu">
+            <div class="menu-card" onclick="showPage('form-animator')">
+                <h3>🎤</h3>
+                <h3>Animateur</h3>
+                <p>Formulaire de candidature pour animateur</p>
+            </div>
+            <div class="menu-card" onclick="showPage('form-staff')">
+                <h3>👔</h3>
+                <h3>Staff</h3>
+                <p>Formulaire pour rejoindre l'équipe de la SMB-Team</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="form-animator" class="page">
+    <button class="back-btn" onclick="showPage('recruitment')">← Retour</button>
+    <div class="form-container">
+        <h2 style="text-align: center; margin-bottom: 30px;">Candidature Animateur</h2>
+        <form id="animatorForm" onsubmit="submitAnimatorForm(event)">
+            <div class="form-group">
+                <label class="required">Quel est ton pseudo Discord ?</label>
+                <input type="text" name="discord" required placeholder="Ex: Pseudo#1234">
+            </div>
+            <div class="form-group">
+                <label class="required">Âge</label>
+                <input type="number" name="age" required min="13" placeholder="Votre âge">
+            </div>
+            <div class="form-group">
+                <label class="required">Expérience en animation</label>
+                <select name="experience" required>
+                    <option value="">Sélectionnez...</option>
+                    <option value="aucune">Aucune expérience</option>
+                    <option value="debutant">Débutant (moins de 6 mois)</option>
+                    <option value="intermediate">Intermédiaire (6 mois - 1 an)</option>
+                    <option value="avance">Avancé (plus d'1 an)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="required">Disponibilité</label>
+                <select name="disponibilite" required>
+                    <option value="">Sélectionnez...</option>
+                    <option value="semaine">En semaine</option>
+                    <option value="weekend">Week-end uniquement</option>
+                    <option value="flexible">Flexible</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="required">Types d'animations préférées</label>
+                <select name="animations" required>
+                    <option value="">Sélectionnez...</option>
+                    <option value="jeux">Jeux</option>
+                    <option value="evenements">Événements</option>
+                    <option value="concours">Concours</option>
+                    <option value="tout">Tout type</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="required">Pourquoi voulez-vous devenir animateur ? (minimum 15 lignes)</label>
+                <textarea name="motivation" required minlength="750" placeholder="Expliquez vos motivations en détail..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Envoyer la candidature</button>
+        </form>
+    </div>
+</div>
+
+<div id="form-staff" class="page">
+    <button class="back-btn" onclick="showPage('recruitment')">← Retour</button>
+    <div class="form-container">
+        <h2 style="text-align: center; margin-bottom: 30px;">Candidature Staff</h2>
+        <p style="text-align: center; margin-bottom: 30px;">Formulaire pour rejoindre l'équipe de la SMB-Team</p>
+        <form id="staffForm" onsubmit="submitStaffForm(event)">
+            <div class="form-group">
+                <label class="required">Quel est ton pseudo Discord ?</label>
+                <input type="text" name="discord" required placeholder="Ex: Pseudo#1234">
+            </div>
+            <div class="form-group">
+                <label class="required">Âge</label>
+                <input type="number" name="age" required min="16" placeholder="Votre âge">
+            </div>
+            <div class="form-group">
+                <label class="required">Poste souhaité</label>
+                <select name="poste" required>
+                    <option value="">Sélectionnez...</option>
+                    <option value="moderateur">Modérateur</option>
+                    <option value="admin">Administrateur</option>
+                    <option value="dev">Développeur</option>
+                    <option value="designer">Designer</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="required">Expérience en staff</label>
+                <select name="experience" required>
+                    <option value="">Sélectionnez...</option>
+                    <option value="aucune">Aucune expérience</option>
+                    <option value="debutant">Débutant</option>
+                    <option value="intermediate">Intermédiaire</option>
+                    <option value="expert">Expert</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="required">Temps disponible par semaine</label>
+                <select name="temps" required>
+                    <option value="">Sélectionnez...</option>
+                    <option value="5h">Moins de 5h</option>
+                    <option value="5-10h">5-10h</option>
+                    <option value="10-20h">10-20h</option>
+                    <option value="20h+">Plus de 20h</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="required">Pourquoi voulez-vous rejoindre le staff ? (minimum 15 lignes)</label>
+                <textarea name="motivation" required minlength="750" placeholder="Expliquez vos motivations, vos compétences et ce que vous pouvez apporter à l'équipe..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Envoyer la candidature</button>
+        </form>
+    </div>
+</div>
+
+<div id="staff-login" class="page">
+    <button class="back-btn" onclick="showPage('menu')">← Retour</button>
+    <div class="form-container staff-login">
+        <h2 style="text-align: center; margin-bottom: 30px;">Accès Staff</h2>
+        <div class="form-group">
+            <label>Code d'accès</label>
+            <input type="password" id="staffCode" placeholder="Entrez le code">
+        </div>
+        <button class="submit-btn" onclick="checkStaffCode()">Se connecter</button>
+    </div>
+</div>
+
+<div id="staff-panel" class="page">
+    <button class="back-btn" onclick="showPage('menu'); staffLoggedIn = false;">← Déconnexion</button>
+    <div class="staff-panel">
+        <h2 style="text-align: center; margin-bottom: 30px;">Panneau Staff</h2>
+        
+        <div class="logs-container">
+            <h3>📋 Logs des candidatures</h3>
+            <div id="logsContent">
+                <p style="opacity: 0.7;">Aucune candidature pour le moment</p>
+            </div>
+        </div>
+
+        <div class="staff-chat">
+            <h3>💬 Chat Staff</h3>
+            <div class="chat-messages" id="chatMessages">
+                <p style="opacity: 0.7;">Bienvenue dans le chat staff !</p>
+            </div>
+            <div class="chat-input-group">
+                <input type="text" id="chatInput" placeholder="Votre message..." onkeypress="if(event.key==='Enter') sendMessage()">
+                <button class="submit-btn" style="width: auto; padding: 15px 30px;" onclick="sendMessage()">Envoyer</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="info" class="page">
+    <button class="back-btn" onclick="showPage('menu')">← Retour</button>
+    <div class="info-container">
+        <h2>ℹ️ Informations</h2>
+        <p style="margin-top: 30px; font-size: 1.2em;">Cette section sera bientôt disponible...</p>
+    </div>
+</div>
+
+<script>
+    function showPage(pageId) {
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(page => {
+            page.classList.remove('active');
+        });
+        const targetPage = document.getElementById(pageId);
+        if (targetPage) {
+            targetPage.classList.add('active');
+        }
+    }
+
+    let staffLoggedIn = false;
+    const STAFF_CODE = "SMB2024";
+    let applications = [];
+
+    function checkStaffCode() {
+        const code = document.getElementById('staffCode').value;
+        if (code === STAFF_CODE) {
+            staffLoggedIn = true;
+            showPage('staff-panel');
+            updateLogs();
+            document.getElementById('staffCode').value = '';
+        } else {
+            alert('Code incorrect !');
+        }
+    }
+
+    function sendMessage() {
+        const input = document.getElementById('chatInput');
+        const message = input.value.trim();
+        if (message) {
+            const chatMessages = document.getElementById('chatMessages');
+            const msgDiv = document.createElement('div');
+            msgDiv.style.marginBottom = '10px';
+            msgDiv.innerHTML = `<strong>Staff:</strong> ${message}`;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            input.value = '';
+        }
+    }
+
+    function submitAnimatorForm(e) {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const data = {
+            type: 'Animateur',
+            discord: formData.get('discord'),
+            age: formData.get('age'),
+            experience: formData.get('experience'),
+            disponibilite: formData.get('disponibilite'),
+            animations: formData.get('animations'),
+            motivation: formData.get('motivation'),
+            date: new Date().toLocaleString('fr-FR')
+        };
+        applications.push(data);
+        alert('Candidature envoyée avec succès !');
+        e.target.reset();
+        showPage('recruitment');
+    }
+
+    function submitStaffForm(e) {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const data = {
+            type: 'Staff',
+            discord: formData.get('discord'),
+            age: formData.get('age'),
+            poste: formData.get('poste'),
+            experience: formData.get('experience'),
+            temps: formData.get('temps'),
+            motivation: formData.get('motivation'),
+            date: new Date().toLocaleString('fr-FR')
+        };
+        applications.push(data);
+        alert('Candidature envoyée avec succès !');
+        e.target.reset();
+        showPage('recruitment');
+    }
+
+    function updateLogs() {
+        const logsContent = document.getElementById('logsContent');
+        if (applications.length === 0) {
+            logsContent.innerHTML = '<p style="opacity: 0.7;">Aucune candidature pour le moment</p>';
+        } else {
+            logsContent.innerHTML = applications.map((app, index) => `
+                <div class="log-entry">
+                    <strong>${app.type} - ${app.discord}</strong><br>
+                    <small>${app.date}</small><br>
+                    Âge: ${app.age}<br>
+                    ${app.type === 'Animateur' ? 
+                        `Expérience: ${app.experience}<br>Disponibilité: ${app.disponibilite}<br>Animations: ${app.animations}` :
+                        `Poste: ${app.poste}<br>Expérience: ${app.experience}<br>Temps: ${app.temps}`
+                    }<br>
+                    <details>
+                        <summary>Voir la motivation</summary>
+                        <p style="margin-top: 10px; white-space: pre-wrap;">${app.motivation}</p>
+                    </details>
+                </div>
+            `).join('');
+        }
+    }
+
+    let currentGame = null;
+
+    function showGame(game) {
+        currentGame = game;
+        const gameArea = document.getElementById('game-area');
+        
+        if (game === 'rps') {
+            gameArea.innerHTML = `
+                <div class="rps-game">
+                    <h3>Pierre Feuille Ciseaux</h3>
+                    <div class="rps-choices">
+                        <button class="rps-choice" onclick="playRPS('pierre')">✊</button>
+                        <button class="rps-choice" onclick="playRPS('feuille')">✋</button>
+                        <button class="rps-choice" onclick="playRPS('ciseaux')">✌️</button>
+                    </div>
+                    <div class="rps-result" id="rpsResult"></div>
+                </div>
+            `;
+        } else if (game === 'memory') {
+            startMemoryGame();
+        } else if (game === 'dino') {
+            startDinoGame();
+        }
+    }
+
+    function playRPS(playerChoice) {
+        const choices = ['pierre', 'feuille', 'ciseaux'];
+        const emojis = {pierre: '✊', feuille: '✋', ciseaux: '✌️'};
+        const botChoice = choices[Math.floor(Math.random() * 3)];
+        
+        let result = '';
+        if (playerChoice === botChoice) {
+            result = 'Égalité !';
+        } else if (
+            (playerChoice === 'pierre' && botChoice === 'ciseaux') ||
+            (playerChoice === 'feuille' && botChoice === 'pierre') ||
+            (playerChoice === 'ciseaux' && botChoice === 'feuille')
+        ) {
+            result = 'Vous avez gagné ! 🎉';
+        } else {
+            result = 'Le bot a gagné ! 😢';
+        }
+        
+        document.getElementById('rpsResult').innerHTML = `
+            Vous: ${emojis[playerChoice]} vs Bot: ${emojis[botChoice]}<br>
+            <strong>${result}</strong>
+        `;
+    }
+
+    let memoryCards = [];
+    let flippedCards = [];
+    let playerPairs = 0;
+    let botPairs = 0;
+    let isPlayerTurn = true;
+    let matchedCards = [];
+
+    function startMemoryGame() {
+        const shapes = ['🔴', '🔵', '🟢', '🟡', '🟣', '🟠', '⭐', '❤️'];
+        memoryCards = [...shapes, ...shapes].sort(() => Math.random() - 0.5);
+        flippedCards = [];
+        matchedCards = [];
+        playerPairs = 0;
+        botPairs = 0;
+        isPlayerTurn = true;
+        
+        const gameArea = document.getElementById('game-area');
+        gameArea.innerHTML = `
+            <div class="memory-game">
+                <h3>Mémo Forme</h3>
+                <div class="memory-stats">
+                    <div>Vos paires: <span id="playerPairs">0</span></div>
+                    <div>Paires du bot: <span id="botPairs">0</span></div>
+                </div>
+                <div class="memory-board" id="memoryBoard"></div>
+                <p id="memoryStatus">Votre tour !</p>
+            </div>
+        `;
+        
+        const board = document.getElementById('memoryBoard');
+        memoryCards.forEach((shape, index) => {
+            const card = document.createElement('button');
+            card.className = 'memory-card';
+            card.dataset.index = index;
+            card.dataset.shape = shape;
+            card.textContent = '?';
+            card.onclick = () => flipCard(index);
+            board.appendChild(card);
+        });
+    }
+
+    function flipCard(index) {
+        if (!isPlayerTurn || flippedCards.length >= 2) return;
+        
+        const card = document.querySelector(`[data-index="${index}"]`);
+        if (card.classList.contains('flipped') || matchedCards.includes(index)) return;
+        
+        card.classList.add('flipped');
+        card.textContent = card.dataset.shape;
+        flippedCards.push({index, shape: card.dataset.shape, element: card});
+        
+        if (flippedCards.length === 2) {
+            setTimeout(checkMatch, 1000);
+        }
+    }
+
+    function checkMatch() {
+        const [card1, card2] = flippedCards;
+        
+        if (card1.shape === card2.shape) {
+            playerPairs++;
+            document.getElementById('playerPairs').textContent = playerPairs;
+            matchedCards.push(card1.index, card2.index);
+            flippedCards = [];
+            
+            if (playerPairs + botPairs === 8) {
+                setTimeout(() => {
+                    alert(playerPairs > botPairs ? 'Vous avez gagné ! 🎉' : 
+                          playerPairs < botPairs ? 'Le bot a gagné ! 😢' : 
+                          'Égalité !');
+                }, 500);
+            }
+        } else {
+            card1.element.classList.remove('flipped');
+            card1.element.textContent = '?';
+            card2.element.classList.remove('flipped');
+            card2.element.textContent = '?';
+            flippedCards = [];
+            
+            isPlayerTurn = false;
+            document.getElementById('memoryStatus').textContent = 'Tour du bot...';
+            setTimeout(botTurn, 1500);
+        }
+    }
+
+    function botTurn() {
+        const availableIndices = memoryCards.map((_, i) => i).filter(i => !matchedCards.includes(i));
+        if (availableIndices.length < 2) return;
+        
+        const index1 = availableIndices[Math.floor(Math.random() * availableIndices.length)];
+        const card1 = document.querySelector(`[data-index="${index1}"]`);
+        card1.classList.add('flipped');
+        card1.textContent = card1.dataset.shape;
+        
+        setTimeout(() => {
+            const remainingIndices = availableIndices.filter(i => i !== index1);
+            const index2 = remainingIndices[Math.floor(Math.random() * remainingIndices.length)];
+            const card2 = document.querySelector(`[data-index="${index2}"]`);
+            card2.classList.add('flipped');
+            card2.textContent = card2.dataset.shape;
+            
+            setTimeout(() => {
+                if (card1.dataset.shape === card2.dataset.shape) {
+                    botPairs++;
+                    document.getElementById('botPairs').textContent = botPairs;
+                    matchedCards.push(index1, index2);
+                    
+                    if (playerPairs + botPairs === 8) {
+                        setTimeout(() => {
+                            alert(playerPairs > botPairs ? 'Vous avez gagné ! 🎉' : 
+                                  playerPairs < botPairs ? 'Le bot a gagné ! 😢' : 
+                                  'Égalité !');
+                        }, 500);
+                    } else {
+                        setTimeout(botTurn, 1000);
+                    }
+                } else {
+                    card1.classList.remove('flipped');
+                    card1.textContent = '?';
+                    card2.classList.remove('flipped');
+                    card2.textContent = '?';
+                    isPlayerTurn = true;
+                    document.getElementById('memoryStatus').textContent = 'Votre tour !';
+                }
+            }, 1000);
+        }, 1000);
+    }
+
+    let dinoGame = null;
+    let animationId = null;
+
+    function startDinoGame() {
+        if (animationId) {
+            cancelAnimationFrame(animationId);
+        }
+
+        const gameArea = document.getElementById('game-area');
+        gameArea.innerHTML = `
+            <div class="dino-game">
+                <h3>Dino Run</h3>
+                <div class="dino-score">
+                    Score: <span id="dinoScore">0</span>
+                </div>
+                <canvas id="dinoCanvas" width="800" height="300"></canvas>
+                <p style="text-align: center; margin-top: 20px;">Appuyez sur ESPACE ou cliquez pour sauter</p>
+            </div>
+        `;
+        
+        const canvas = document.getElementById('dinoCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let score = 0;
+        let gameOver = false;
+        
+        const dino = {
+            x: 50,
+            y: 200,
+            width: 40,
+            height: 60,
+            velocityY: 0,
+            jumping: false
+        };
+        
+        const gravity = 0.6;
+        const jumpStrength = -15;
+        
+        let obstacles = [];
+        let frameCount = 0;
+        
+        function jump() {
+            if (!dino.jumping && !gameOver) {
+                dino.velocityY = jumpStrength;
+                dino.jumping = true;
+            }
+        }
+        
+        function handleKeyDown(e) {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                jump();
+            }
+        }
+        
+        function handleClick() {
+            jump();
+        }
+        
+        document.addEventListener('keydown', handleKeyDown);
+        canvas.addEventListener('click', handleClick);
+        
+        function update() {
+            if (gameOver) {
+                document.removeEventListener('keydown', handleKeyDown);
+                canvas.removeEventListener('click', handleClick);
+                return;
+            }
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.fillRect(0, 260, canvas.width, 40);
+            
+            dino.velocityY += gravity;
+            dino.y += dino.velocityY;
+            
+            if (dino.y >= 200) {
+                dino.y = 200;
+                dino.velocityY = 0;
+                dino.jumping = false;
+            }
+            
+            ctx.fillStyle = '#4CAF50';
+            ctx.fillRect(dino.x, dino.y, dino.width, dino.height);
+            
+            frameCount++;
+            if (frameCount % 90 === 0) {
+                obstacles.push({
+                    x: canvas.width,
+                    y: 220,
+                    width: 30,
+                    height: 40
+                });
+            }
+            
+            for (let i = obstacles.length - 1; i >= 0; i--) {
+                const obs = obstacles[i];
+                obs.x -= 5;
+                
+                ctx.fillStyle = '#ff6b6b';
+                ctx.fillRect(obs.x, obs.y, obs.width, obs.height);
+                
+                if (dino.x < obs.x + obs.width &&
+                    dino.x + dino.width > obs.x &&
+                    dino.y < obs.y + obs.height &&
+                    dino.y + dino.height > obs.y) {
+                    gameOver = true;
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+                    ctx.font = '48px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Game Over!', canvas.width / 2, canvas.height / 2);
+                    ctx.font = '24px Arial';
+                    ctx.fillText(`Score: ${score}`, canvas.width / 2, canvas.height / 2 + 40);
+                    document.removeEventListener('keydown', handleKeyDown);
+                    canvas.removeEventListener('click', handleClick);
+                    return;
+                }
+                
+                if (obs.x + obs.width < 0) {
+                    obstacles.splice(i, 1);
+                    score += 10;
+                    document.getElementById('dinoScore').textContent = score;
+                }
+            }
+            
+            animationId = requestAnimationFrame(update);
+        }
+        
+        update();
+    }
+</script>
+```
+
+</body>
+</html>
